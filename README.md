@@ -105,4 +105,5 @@ Run:
 ## Bonus deliverables (proportional)
 
 - **Part 2**: MongoDB optimization and scale/reliability analysis in `docs/mongodb-optimization.md`
+- **Part 3 (planned)**: AI workflow safety and versioning framework (rollout, regression monitoring, fallback strategy, and clinical-adjacent risk controls). This is documented as proposed scope and intentionally not implemented in code in this assessment submission.
 

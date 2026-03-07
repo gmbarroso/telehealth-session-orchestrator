@@ -1,0 +1,27 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: telehealth-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: telehealth-api
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      MONGO_URI: ${MONGO_URI_DOCKER:-mongodb://mongo:27017/telehealth}
+      SESSION_RECONNECT_GRACE_SECONDS: ${SESSION_RECONNECT_GRACE_SECONDS:-30}
+
+volumes:
+  mongo_data:
