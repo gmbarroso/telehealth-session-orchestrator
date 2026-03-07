@@ -1,0 +1,4 @@
+export enum SessionEventType {
+  STATE_TRANSITION = 'STATE_TRANSITION',
+  BILLING_ATTEMPT = 'BILLING_ATTEMPT',
+}
